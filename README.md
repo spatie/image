@@ -44,7 +44,7 @@ Image::load($pathToImage)
    ->save();
 ```
 
-You'll find more examples in [the full documentation](https://docs.spatie.be/image).
+You'll find more examples in [the full documentation](https://spatie.be/docs/image).
 
 ## Support us
 
