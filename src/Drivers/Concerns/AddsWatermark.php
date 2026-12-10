@@ -64,7 +64,7 @@ trait AddsWatermark
     protected function calculateWatermarkX(int $x, Unit $unit): int
     {
         if ($unit === Unit::Percent) {
-            return $this->getWidth() * $x / 100;
+            return (int) ($this->getWidth() * $x / 100);
         }
 
         return $x;
@@ -73,7 +73,7 @@ trait AddsWatermark
     protected function calculateWatermarkY(int $y, Unit $unit): int
     {
         if ($unit === Unit::Percent) {
-            return $this->getHeight() * $y / 100;
+            return (int) ($this->getHeight() * $y / 100);
         }
 
         return $y;
