@@ -5,6 +5,7 @@ use Spatie\Image\Enums\AlignPosition;
 use Spatie\Image\Enums\Fit;
 use Spatie\Image\Enums\Unit;
 use Spatie\Image\Image;
+use Spatie\Pixelmatch\Pixelmatch;
 
 use function Spatie\Snapshots\assertMatchesImageSnapshot;
 
@@ -44,7 +45,13 @@ it('truncates fractional percentage watermark padding and size without deprecati
         restore_error_handler();
     }
 
-    expect($image->base64('png'))->toBe($expectedImage->base64('png'));
+    $actualPath = $this->tempDir->path("{$driver->driverName()}/percentage-watermark.png");
+    $expectedPath = $this->tempDir->path("{$driver->driverName()}/pixel-watermark.png");
+
+    $image->save($actualPath);
+    $expectedImage->save($expectedPath);
+
+    expect(Pixelmatch::new($actualPath, $expectedPath)->threshold(0)->includeAa()->mismatchedPixels())->toBe(0);
 })->with('drivers');
 
 it('can insert watermark to image', function (
