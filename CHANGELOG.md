@@ -2,6 +2,17 @@
 
 All notable changes to `image` will be documented in this file
 
+## 3.9.11 - 2026-12-15
+
+### What changed
+
+- Fix PHP precision-loss deprecations when percentage watermark padding or dimensions produce fractional pixels (#339).
+- Preserve truncation to integer pixels and add regression coverage for GD, Imagick, and Vips.
+
+Thanks to @boryn (Michal Borychowski) for the fix.
+
+**Full changelog:** https://github.com/spatie/image/compare/3.9.10...3.9.11
+
 ## 3.9.10 - 2026-11-04
 
 ### What’s changed
@@ -68,8 +79,8 @@ Thanks to @dimitrykostin for the orientation fix.
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/image/pull/329
-* Bump actions/setup-node from 6 to 7 by @dependabot[bot] in https://github.com/spatie/image/pull/331
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/image/pull/329
+* Bump actions/setup-node from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/image/pull/331
 * Fix inverted AVIF quality on imagick, and quality being ignored by base64() on gd and vips by @NickBevers in https://github.com/spatie/image/pull/332
 
 ### New Contributors
@@ -82,9 +93,9 @@ Thanks to @dimitrykostin for the orientation fix.
 
 ### What's Changed
 
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/spatie/image/pull/323
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/image/pull/324
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/image/pull/325
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/spatie/image/pull/323
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/image/pull/324
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/image/pull/325
 * Fix VipsDriver save() corrupting source on same-path writes by @freekmurze in https://github.com/spatie/image/pull/326
 * Fix VipsDriver autoRotate with sequential access by @thisispiers in https://github.com/spatie/image/pull/328
 
@@ -114,7 +125,7 @@ The GD driver now correctly handles all 8 EXIF orientations (including flipped v
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/image/pull/318
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/image/pull/318
 * Fix PSR-4 filename mismatch for CannotOptimizePng exception by @abkrim in https://github.com/spatie/image/pull/317
 
 ### New Contributors
@@ -135,11 +146,11 @@ The GD driver now correctly handles all 8 EXIF orientations (including flipped v
 
 ### What's Changed
 
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/image/pull/308
-* Bump actions/setup-node from 5 to 6 by @dependabot[bot] in https://github.com/spatie/image/pull/309
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/image/pull/308
+* Bump actions/setup-node from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/image/pull/309
 * ci: add tests for PHP 8.5 by @Chris53897 in https://github.com/spatie/image/pull/312
 * Change default driver to Gd when Imagick is not available by @andreasnij in https://github.com/spatie/image/pull/315
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/image/pull/314
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/image/pull/314
 * Added Symfony 8 support to all symfony/* packages. by @thecaliskan in https://github.com/spatie/image/pull/313
 
 ### New Contributors
@@ -154,10 +165,10 @@ The GD driver now correctly handles all 8 EXIF orientations (including flipped v
 
 ### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/spatie/image/pull/302
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/spatie/image/pull/302
 * Update issue template by @AlexVanderbist in https://github.com/spatie/image/pull/305
-* Bump actions/setup-node from 4 to 5 by @dependabot[bot] in https://github.com/spatie/image/pull/304
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/image/pull/303
+* Bump actions/setup-node from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/image/pull/304
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/image/pull/303
 * fix(gddriver): fix CouldNotLoadImage::make error by @glesende in https://github.com/spatie/image/pull/307
 
 ### New Contributors
@@ -639,7 +650,7 @@ The GD driver now correctly handles all 8 EXIF orientations (including flipped v
 ## What's Changed
 
 - Use match expression in convertToGlideParameter method  by @mohprilaksono in https://github.com/spatie/image/pull/149
-- [REF] updated fit docs description by @JeremyRed in https://github.com/spatie/image/pull/150
+- \[REF\] updated fit docs description by @JeremyRed in https://github.com/spatie/image/pull/150
 - Adding compatibility to Symfony 6 by @spackmat in https://github.com/spatie/image/pull/152
 
 ## New Contributors
