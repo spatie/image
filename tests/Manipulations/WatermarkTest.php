@@ -4,8 +4,48 @@ use Spatie\Image\Drivers\ImageDriver;
 use Spatie\Image\Enums\AlignPosition;
 use Spatie\Image\Enums\Fit;
 use Spatie\Image\Enums\Unit;
+use Spatie\Image\Image;
 
 use function Spatie\Snapshots\assertMatchesImageSnapshot;
+
+it('truncates fractional percentage watermark padding and size without deprecations', function (ImageDriver $driver) {
+    $image = $driver->loadFile(getTestJpg())->resize(103, 79);
+    $expectedImage = Image::useImageDriver($driver->driverName())
+        ->loadFile(getTestJpg())
+        ->resize(103, 79)
+        ->watermark(
+            getTestFile('watermark.png'),
+            position: AlignPosition::TopLeft,
+            paddingX: 25,
+            paddingY: 7,
+            width: 33,
+            height: 21,
+            fit: Fit::Stretch,
+        );
+
+    set_error_handler(function (int $severity, string $message, string $file, int $line): never {
+        throw new ErrorException($message, 0, $severity, $file, $line);
+    }, E_DEPRECATED);
+
+    try {
+        $image->watermark(
+            getTestFile('watermark.png'),
+            position: AlignPosition::TopLeft,
+            paddingX: 25,
+            paddingY: 10,
+            paddingUnit: Unit::Percent,
+            width: 33,
+            widthUnit: Unit::Percent,
+            height: 27,
+            heightUnit: Unit::Percent,
+            fit: Fit::Stretch,
+        );
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($image->base64('png'))->toBe($expectedImage->base64('png'));
+})->with('drivers');
 
 it('can insert watermark to image', function (
     ImageDriver $driver,
