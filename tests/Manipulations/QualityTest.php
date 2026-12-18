@@ -71,3 +71,12 @@ it('does not ignore the quality when encoding to base64', function (ImageDriver 
 
     expect(strlen($lowQuality))->toBeLessThan(strlen($highQuality));
 })->with('drivers');
+
+it('can save a png with a quality of 5 or lower', function (ImageDriver $driver, int $quality) {
+    $targetFile = $this->tempDir->path("{$driver->driverName()}/quality{$quality}.png");
+
+    $driver->loadFile(getTestJpg())->quality($quality)->save($targetFile);
+
+    expect($targetFile)->toBeFile()
+        ->and(base64_decode($driver->loadFile(getTestJpg())->quality($quality)->base64('png', false)))->toStartWith("\x89PNG");
+})->with('drivers')->with([0, 5]);

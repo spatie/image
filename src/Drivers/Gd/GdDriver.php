@@ -799,7 +799,8 @@ class GdDriver implements ImageDriver
             return -1;
         }
 
-        return (int) round((100 - $this->quality) / 10);
+        // imagepng() only takes 0 to 9: a quality of 5 or lower would map to 10.
+        return max(0, min(9, (int) round((100 - $this->quality) / 10)));
     }
 
     public function format(string $format): static
