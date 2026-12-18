@@ -2,6 +2,20 @@
 
 All notable changes to `image` will be documented in this file
 
+## 3.9.12 - 2026-12-18
+
+### What changed
+
+- Fix GD PNG saving and base64 encoding at quality 0–5 by clamping compression to the supported 0–9 range (#340).
+- Preserve PNG output for qualities 6–100 and the default compression setting.
+- Add low-quality PNG regression coverage for GD, Imagick, and Vips.
+
+There are no public API or dependency requirement changes.
+
+Thanks to @codemaster844 for the fix.
+
+**Full changelog:** https://github.com/spatie/image/compare/3.9.11...3.9.12
+
 ## 3.9.11 - 2026-12-15
 
 ### What changed
