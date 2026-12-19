@@ -82,7 +82,7 @@ $image
 use Spatie\Image\Enums\Fit;
 
 Image::load('example.jpg')
-    ->fit(Fit:Stretch, 450, 150)
+    ->fit(Fit::Stretch, 450, 150)
     ->save();
 ```
 
