@@ -664,28 +664,53 @@ class GdDriver implements ImageDriver
         $otherImageSize = $otherImage->getSize()->align($position);
         $target = $imageSize->relativePosition($otherImageSize);
 
-        imagealphablending($this->image, true);
-        // check here for the next 3 line https://www.php.net/manual/en/function.imagecopymerge.php#92787
-        $cut = imagecreatetruecolor($otherImageSize->width, $otherImageSize->height);
-        if (! $cut) {
-            throw new Exception('Could not create image');
-        }
-        imagecopy($cut, $this->image, 0, 0, $target->x, $target->y, $otherImageSize->width, $otherImageSize->height);
-        imagecopy($cut, $otherImage->image(), 0, 0, 0, 0, $otherImageSize->width, $otherImageSize->height);
+        $overlay = $otherImage->image();
+        assert($overlay instanceof GdImage);
 
-        imagecopymerge(
+        if ($alpha < 100) {
+            $overlay = $this->withOpacity($overlay, $alpha);
+        }
+
+        // GD does not blend on palette images
+        imagepalettetotruecolor($this->image);
+        imagealphablending($this->image, true);
+
+        imagecopy(
             $this->image,
-            $cut,
+            $overlay,
             $target->x,
             $target->y,
             0,
             0,
             $otherImageSize->width,
             $otherImageSize->height,
-            $alpha
         );
 
         return $this;
+    }
+
+    protected function withOpacity(GdImage $image, int $opacity): GdImage
+    {
+        $width = imagesx($image);
+        $height = imagesy($image);
+
+        $faded = imagecreatetruecolor($width, $height);
+        imagealphablending($faded, false);
+        imagefill($faded, 0, 0, 127 << 24);
+        imagecopy($faded, $image, 0, 0, 0, 0, $width, $height);
+
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                $color = imagecolorat($faded, $x, $y);
+
+                // GD alpha goes from 0 (opaque) to 127 (transparent)
+                $alpha = 127 - (int) round((127 - ($color >> 24)) * $opacity / 100);
+
+                imagesetpixel($faded, $x, $y, ($alpha << 24) | ($color & 0xFFFFFF));
+            }
+        }
+
+        return $faded;
     }
 
     public function resize(int $width, int $height, array $constraints = []): static
