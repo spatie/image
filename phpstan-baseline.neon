@@ -26,11 +26,6 @@ parameters:
 			path: src/Drivers/Gd/GdDriver.php
 
 		-
-			message: "#^Parameter \\#2 \\$src_image of function imagecopy expects GdImage, mixed given\\.$#"
-			count: 1
-			path: src/Drivers/Gd/GdDriver.php
-
-		-
 			message: "#^Parameter \\#4 \\$color of function imagefill expects int, int\\<0, max\\>\\|false given\\.$#"
 			count: 1
 			path: src/Drivers/Gd/GdDriver.php
